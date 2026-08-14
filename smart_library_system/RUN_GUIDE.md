@@ -2,6 +2,8 @@
 
 This document outlines the step-by-step instructions to set up, database-migrate, compile, and run the Smart Library Management System (Book Haven) project.
 
+> 🖥️ **Eclipse IDE Users**: If you are using Eclipse IDE, see the dedicated [ECLIPSE_RUN_GUIDE.md](file:///c:/ANP-D6594/WORKSPACED6594/AnudipAssignmentsAndProject/smart_library_system/ECLIPSE_RUN_GUIDE.md) for IDE-specific import, run, and debugging instructions.
+
 ---
 
 ## 📋 Prerequisites

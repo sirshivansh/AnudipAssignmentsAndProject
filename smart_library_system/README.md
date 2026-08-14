@@ -2,7 +2,8 @@
 
 A **Java console application** built with strict **MVC (Model-View-Controller)** architecture, demonstrating professional-grade software engineering with MySQL database integration, SHA-256 password security, dynamic fine computation, and a premium CLI interface.
 
-> 📖 **Submission & Viva Guide**: For an in-depth technical explanation, ER diagrams, fine calculation formulas, sequence flowcharts, and top 15 Viva Voce Q&As, see [PROJECT_DOCUMENTATION.md](file:///c:/ANP-D6594/WORKSPACED6594/smart_library_system/PROJECT_DOCUMENTATION.md).
+> 📖 **Submission & Viva Guide**: For an in-depth technical explanation, ER diagrams, fine calculation formulas, sequence flowcharts, and top 15 Viva Voce Q&As, see [PROJECT_DOCUMENTATION.md](file:///c:/ANP-D6594/WORKSPACED6594/AnudipAssignmentsAndProject/smart_library_system/PROJECT_DOCUMENTATION.md).
+> 🖥️ **Eclipse IDE Run Guide**: For step-by-step instructions on importing and running in Eclipse IDE, see [ECLIPSE_RUN_GUIDE.md](file:///c:/ANP-D6594/WORKSPACED6594/AnudipAssignmentsAndProject/smart_library_system/ECLIPSE_RUN_GUIDE.md).
 
 ---
 
