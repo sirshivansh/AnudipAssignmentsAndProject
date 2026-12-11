@@ -1,105 +1,157 @@
-# Anudip Assignments & Projects
+# Anudip Assignments & Projects (Java · DSA · JDBC · MySQL)
 
-A collection of Java assignments, DSA practice sessions, and full-stack projects completed during the Anudip Foundation training program.
+A structured repository of **Core Java**, **Data Structures & Algorithms (DSA)**, and layered **JDBC/MySQL** database applications developed during the **Anudip Foundation DeepTech Java Training Program**.
 
 ---
 
-## 📁 Repository Structure
+## Problem Statement
 
+Bridging academic Java syntax to industry-ready backend development requires mastering both algorithmic problem solving (Collections, Comparators, Strings, Generics, OOP) and clean multi-layer database architecture (Controller → Service → DAO → MySQL) without mixing SQL directly into UI code.
+
+## Solution
+
+This repository organizes foundational Java/DSA drills alongside two complete layered Maven applications:
+1. **DSA & Core Java Practice (`DSA/`):** Topic-wise implementations of sorting, frequency counting, `Comparable` vs `Comparator`, `HashMap`/`HashCode`/`Equals`, `Set`, Generics, Iterators, and String internals.
+2. **Online Food Plaza (`onlinefoodplaza/`):** Console food ordering application implementing strict MVC + DAO layering with MySQL.
+3. **Smart Library System (`smart_library_system/`):** Full-featured capstone library management platform with SHA-256 password hashing, dynamic overdue fine calculation, custom exception hierarchy, and JUnit 4 tests.
+
+---
+
+## Features
+
+- **DSA & Collections Modules (`DSA/`):** Practical examples covering arrays vs collections, custom object sorting, `FailSafe` vs `FailFast` iterators, `StringBuffer` vs `StringBuilder`, and static initialization blocks.
+- **Online Food Plaza (`onlinefoodplaza/`):** User registration/login, admin food-item CRUD, customer browsing, cart management, and order booking backed by MySQL.
+- **Smart Library System (`smart_library_system/`):**
+  - Role-based interactive console dashboard (`Admin` / `Member`)
+  - SHA-256 password hashing (`PasswordUtil`) and regex input validation
+  - Membership borrow limits and runtime overdue fine calculation
+  - Custom exception hierarchy (`LibraryException`, `BookNotFoundException`, `MemberNotFoundException`, `TransactionException`, `ValidationException`)
+
+---
+
+## Technology Stack
+
+| Component | Technology |
+| :--- | :--- |
+| **Language** | Java (Java 11+ / Java 17+) |
+| **Build & Formatting** | Apache Maven (`pom.xml`), `exec-maven-plugin`, Spotless Maven Plugin |
+| **Database & Persistence** | MySQL 8.x, JDBC (`mysql-connector-j`) |
+| **Testing** | JUnit 4 (`4.13.2` in `smart_library_system`) & JUnit 3 (`3.8.1` in `onlinefoodplaza`) |
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart TB
+    subgraph DSA["DSA & Core Java Module"]
+        D1["Collections · Comparators · Generics · Strings"]
+    end
+    subgraph LayeredApps["Layered Java Applications (onlinefoodplaza & smart_library_system)"]
+        View["View Layer (Console Dashboard)"] --> Ctrl["Controller Layer (Request Routing)"]
+        Ctrl --> Svc["Service Layer (Business Logic & Validation)"]
+        Svc --> DAO["DAO Layer (JDBC Interfaces & Impls)"]
+        DAO --> DB[("MySQL 8.x Database")]
+        DTO["DTO / Model Layer"] -.-> Ctrl
+        DTO -.-> Svc
+        DTO -.-> DAO
+    end
 ```
+
+### Repository Structure
+
+```text
 AnudipAssignmentsAndProject/
-├── DSA/                        # Data Structures & Algorithms (Java)
-├── onlinefoodplaza/            # Online Food Plaza (Console App)
-└── smart_library_system/       # Smart Library System (Final Project)
+├── DSA/                        # Core Java & Data Structures practice sessions
+│   └── src/
+│       ├── arrayfrequency/
+│       ├── InterviewPreparation/
+│       └── com/anudip/session3..session7/
+├── onlinefoodplaza/            # Maven + JDBC + MySQL console food ordering app
+└── smart_library_system/       # Final capstone: Maven + MVC/DAO + MySQL + JUnit 4
 ```
 
 ---
 
-## 📚 Projects
+## Screenshots
 
-### 1. DSA — Data Structures & Algorithms
-
-Java assignments covering core DSA and collections concepts.
-
-| Session | Topic | Key Files |
-|---------|-------|-----------|
-| InterviewPreparation | Static blocks, toString | `StaticBlock.java`, `Test.java` |
-| arrayfrequency | Arrays vs Collections, Comparable | `FindFrequency.java`, `arrayListString.java` |
-| Session 3 | Comparable vs Comparator, Cursors | `ComparableVsComparator.java`, `Cursor.java` |
-| Session 4 | HashMap, HashCode/Equals, Frequency | `MapInCollection.java`, `HashCodeVsEquals.java` |
-| Session 5 | Set — Telecom Registration System | `Telecom.java` |
-| Session 6 | Generics, Iterators, Fail-Safe/Fast | `TestGeneric.java`, `FailSafeFailFast.java` |
-| Session 7 | Strings — Reverse, Palindrome, Buffer vs Builder | `HowToReverseString.java`, `StringLiteralVsStringObject.java` |
+No screenshots are currently committed in this repository (all modules are console/CLI-based Java applications).
 
 ---
 
-### 2. Online Food Plaza
+## Installation
 
-A console-based food ordering system built with **Java + JDBC + MySQL**.
+### Prerequisites
+- **JDK 11+** (or JDK 17+)
+- **Apache Maven 3.6+**
+- **MySQL 8.x** running locally (`localhost:3306`)
 
-**Architecture**: MVC with layered design (Controller → Service → DAO)
-
-| Layer | Description |
-|-------|-------------|
-| `view/` | Console dashboard with Admin & User modules |
-| `controller/` | Request routing (`UserController`) |
-| `service/` | Business logic (`UserServiceImpl`) |
-| `dao/` | Database access with JDBC (`UserDaoImpl`) |
-| `dto/` | Data transfer objects (`UserDTO`) |
-| `utility/` | Database connection helper (`DbConnection`) |
-
-**Features**:
-- User registration, login, CRUD operations
-- Admin dashboard (food item management, order tracking)
-- User dashboard (browse food, cart, order booking)
-
-**Tech Stack**: Java, JDBC, MySQL, Maven
+```bash
+git clone https://github.com/sirshivansh/AnudipAssignmentsAndProject.git
+cd AnudipAssignmentsAndProject
+```
 
 ---
 
-### 3. Smart Library System ⭐ *(Final Project)*
+## Environment & Database Configuration
 
-A full-featured console-based library management system with advanced features.
-
-**Architecture**: MVC with layered design (Controller → Service → DAO)
-
-| Layer | Description |
-|-------|-------------|
-| `view/` | Interactive console dashboard with role-based access |
-| `controller/` | Book, Member, and Transaction controllers |
-| `service/` | Business logic with validation |
-| `dao/` | JDBC-based data access with connection pooling |
-| `dto/` | Book, Member, Transaction models |
-| `exception/` | Custom exceptions for error handling |
-| `util/` | DB connection, input validation, password hashing |
-
-**Features**:
-- 📖 Book Management — Add, update, delete, search books
-- 👤 Member Management — Register, update, search members
-- 🔄 Transaction Management — Issue, return books with due date tracking
-- 🔒 Password hashing with SHA-256
-- ✅ Input validation across all operations
-- 📊 Database schema with proper constraints and relationships
-
-**Tech Stack**: Java, JDBC, MySQL, Maven
-
-📄 See [PROJECT_DOCUMENTATION.md](smart_library_system/PROJECT_DOCUMENTATION.md) for full details  
-🚀 See [RUN_GUIDE.md](smart_library_system/RUN_GUIDE.md) for setup instructions
+Database credentials are configured in the JDBC utility helper (`DbConnection`) inside `onlinefoodplaza` and `smart_library_system` (default local MySQL setup uses `localhost:3306` with `schema.sql` in `smart_library_system`). Ensure MySQL is running and update the JDBC URL/credentials before compiling if your local MySQL password differs.
 
 ---
 
-## 🛠️ Tech Stack
+## Usage
 
-| Technology | Usage |
-|------------|-------|
-| **Java 17+** | Core language |
-| **JDBC** | Database connectivity |
-| **MySQL** | Relational database |
-| **Maven** | Build & dependency management |
-| **Git** | Version control |
+### Run Smart Library System (Capstone)
+
+```bash
+cd smart_library_system
+mysql -u root -p < schema.sql   # Optional — DbConnection also initializes schema
+mvn clean compile
+mvn exec:java
+```
+
+See [smart_library_system/PROJECT_DOCUMENTATION.md](./smart_library_system/PROJECT_DOCUMENTATION.md) and [smart_library_system/RUN_GUIDE.md](./smart_library_system/RUN_GUIDE.md) for detailed walkthroughs.
+
+### Run Online Food Plaza
+
+```bash
+cd onlinefoodplaza
+mvn clean compile
+```
 
 ---
 
-## 👤 Author
+## Testing
 
-**Shivansh Mishra** (AF05068519) — Anudip Foundation (Batch D6594)
+Run JUnit tests inside the Maven modules:
+
+```bash
+# Smart Library System (JUnit 4.13.2)
+cd smart_library_system
+mvn test
+
+# Online Food Plaza (JUnit 3.8.1)
+cd ../onlinefoodplaza
+mvn test
+```
+
+---
+
+## Deployment
+
+These modules are local CLI/console Maven projects packaged as `jar` artifacts (`mvn package`). They are intended for local execution with a running MySQL server rather than cloud web hosting.
+
+---
+
+## Future Enhancements
+
+- Externalize JDBC connection settings to environment variables or a `config.properties` file.
+- Add Spring Boot REST API wrappers over the existing Service and DAO layers.
+- Expand JUnit 5 test coverage across `onlinefoodplaza` and `DSA` modules.
+
+---
+
+## Author & Credits
+
+- **Author:** [Shivansh Mishra](https://github.com/sirshivansh) (`AF05068519` — Anudip Foundation Batch `D6594`)
+- **License:** [MIT](./LICENSE)
